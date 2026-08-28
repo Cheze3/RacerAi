@@ -1,8 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Bash(python3 -c \"import environment\")",
-      "Bash(python3 -c \"import pygame, numpy; print\\(pygame.version.ver, numpy.__version__\\)\")"
-    ]
-  }
-}
