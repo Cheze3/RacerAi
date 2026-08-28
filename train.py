@@ -13,11 +13,11 @@ import genetic_algorithm as ga
 from brain import Brain
 from car import Car
 
-POPULATION_SIZE = 30
+POPULATION_SIZE = 60
 GENERATION_TIME_LIMIT = 25.0   # seconds before a generation is cut off
 
 BRAIN_SAVE_PATH = "best_brain.npz"
-LOAD_SAVED_BRAIN = False   # set True to resume training from the saved best brain
+LOAD_SAVED_BRAIN = True   # set True to resume training from the saved best brain
                            # instead of starting the population from scratch
 
 pygame.init()

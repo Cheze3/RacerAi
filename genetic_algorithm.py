@@ -19,7 +19,9 @@ def compute_fitness(car):
     finishing the lap dominating everything else, and finishing faster
     scoring higher still. Distance to the next checkpoint is only a small
     tie-breaker between cars that reached the same checkpoint, so it can
-    never outweigh actual progress."""
+    never outweigh actual progress. The cap is sized to roughly one
+    checkpoint's spacing so it still discriminates positions within a
+    segment without ever approaching a full checkpoint's worth of fitness."""
     if car.lap_complete:
         return 1_000_000 + 100_000 / max(car.finish_time, 0.01)
 
@@ -28,7 +30,7 @@ def compute_fitness(car):
     gx1, gy1, gx2, gy2 = env.CHECKPOINTS[car.next_checkpoint]
     mid_x, mid_y = (gx1 + gx2) / 2, (gy1 + gy2) / 2
     dist_to_next = math.hypot(car.position.x - mid_x, car.position.y - mid_y)
-    fitness += max(0, 800 - dist_to_next)
+    fitness += max(0, 200 - dist_to_next)
 
     return fitness
 

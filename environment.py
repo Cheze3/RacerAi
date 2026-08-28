@@ -27,16 +27,30 @@ RAY_ORIGIN_OFFSET = 15   # how far ahead of the car's center the rays originate
 # The car must cross them in order, 1, 2, 3, ... then cross checkpoint 0
 # again (the start/finish line) to complete a lap.
 CHECKPOINTS = [
-    (515.6, 147.8, 506.1, 57.3),    # 0: start / finish line
-    (919.9, 143.6, 918.0, 52.6),    # 1
-    (1067.9, 201.2, 1071.9, 292.1), # 2
-    (942.9, 431.7, 961.4, 341.6),   # 3
-    (1055.8, 579.6, 1072.8, 668.0), # 4
-    (781.7, 448.6, 694.4, 480.7),   # 5
-    (447.5, 191.4, 467.8, 278.1),   # 6
-    (415.5, 569.1, 509.5, 549.5),   # 7
-    (140.2, 522.1, 58.8, 571.1),    # 8
-    (139.1, 194.0, 78.9, 125.8),    # 9
+    (515.7, 148.8, 506.1, 57.3),    # 0: start / finish line
+    (682.0, 150.1, 682.0, 57.1),    # 1
+    (852.8, 144.0, 847.1, 53.2),    # 2
+    (1012.0, 144.6, 1029.7, 55.4),  # 3
+    (1106.7, 182.2, 1204.5, 188.4), # 4
+    (1036.2, 201.8, 1036.6, 292.8), # 5
+    (811.8, 281.4, 930.8, 283.8),   # 6
+    (903.9, 422.9, 933.8, 338.0),   # 7
+    (1054.7, 472.5, 1103.3, 394.4), # 8
+    (1108.7, 560.6, 1200.4, 597.9), # 9
+    (997.7, 585.7, 993.5, 676.6),   # 10
+    (863.9, 561.6, 805.4, 635.1),   # 11
+    (781.7, 448.6, 695.4, 480.4),   # 12
+    (711.8, 277.6, 638.7, 339.8),   # 13
+    (533.0, 195.6, 519.2, 286.6),   # 14
+    (335.2, 283.0, 424.5, 312.5),   # 15
+    (337.9, 489.0, 415.6, 434.4),   # 16
+    (402.2, 572.9, 484.3, 628.2),   # 17
+    (281.6, 577.5, 271.2, 666.9),   # 18
+    (158.2, 544.6, 82.3, 600.1),    # 19
+    (113.7, 411.2, 18.3, 422.2),    # 20
+    (108.1, 253.6, 16.0, 241.1),    # 21
+    (181.0, 168.1, 153.9, 80.1),    # 22
+    (335.0, 150.8, 329.7, 60.0),    # 23
 ]
 
 CHECKPOINT_COLORS = [
@@ -159,7 +173,7 @@ def segments_intersect(p1, p2, p3, p4):
 def draw_checkpoints(surface, next_checkpoint, lap_complete):
     """Draw all gates, highlighting whichever one is next for a single car."""
     for i, (x1, y1, x2, y2) in enumerate(CHECKPOINTS):
-        color = CHECKPOINT_COLORS[i]
+        color = CHECKPOINT_COLORS[i % len(CHECKPOINT_COLORS)]
         is_target = (i == next_checkpoint) and not lap_complete
         if i != 0 and i < next_checkpoint:
             color = (120, 120, 120)
@@ -171,4 +185,4 @@ def draw_checkpoints_plain(surface):
     """Draw all gates in their own colors, no per-car highlighting. Used
     during AI training where many cars are at different checkpoints at once."""
     for i, (x1, y1, x2, y2) in enumerate(CHECKPOINTS):
-        pygame.draw.line(surface, CHECKPOINT_COLORS[i], (x1, y1), (x2, y2), 3)
+        pygame.draw.line(surface, CHECKPOINT_COLORS[i % len(CHECKPOINT_COLORS)], (x1, y1), (x2, y2), 3)
