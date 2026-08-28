@@ -13,7 +13,7 @@ import genetic_algorithm as ga
 from brain import Brain
 from car import Car
 
-POPULATION_SIZE = 30
+POPULATION_SIZE = 1
 GENERATION_TIME_LIMIT = 25.0   # seconds before a generation is cut off
 
 BRAIN_SAVE_PATH = "best_brain.npz"
