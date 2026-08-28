@@ -13,7 +13,7 @@ import genetic_algorithm as ga
 from brain import Brain
 from car import Car
 
-POPULATION_SIZE = 60
+POPULATION_SIZE = 30
 GENERATION_TIME_LIMIT = 25.0   # seconds before a generation is cut off
 
 BRAIN_SAVE_PATH = "best_brain.npz"
@@ -86,7 +86,13 @@ while running:
         fitnesses = [ga.compute_fitness(car) for car in cars]
         best_fitness = max(fitnesses)
         finishers = sum(1 for c in cars if c.lap_complete)
-        best_checkpoint = max(c.next_checkpoint for c in cars)
+        # A finished car wraps next_checkpoint back to 0, so treat it as
+        # having reached the final checkpoint rather than letting it drag
+        # the "best checkpoint reached" number down below actual stragglers.
+        best_checkpoint = max(
+            len(env.CHECKPOINTS) if c.lap_complete else c.next_checkpoint
+            for c in cars
+        )
         skip_note = " (skipped by user)" if skip_generation and any_alive else ""
         print(
             f"Generation {generation}: best fitness={best_fitness:.1f}  "
